@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBA Exam Mastery Hub | Comprehensive Slide Summaries & Calculators</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Inter & Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX CSS & JS for flawless LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="initKaTeX()"></script>
+
+  <script>
+    function initKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+    .dark ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+    .latex-formula {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(99, 102, 241, 0.08);
+      border-left: 4px solid #6366f1;
+      padding: 0.75rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.5rem 0;
+      overflow-x: auto;
+    }
+    .dark .latex-formula {
+      background: rgba(99, 102, 241, 0.18);
+    }
+    .katex-display { margin: 0.4em 0 !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center space-x-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold text-xl shadow-md">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-tight text-slate-900 dark:text-white">
+            BBA Exam Mastery Hub
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+            All 133 Lecture Slides Unabridged
+          </p>
+        </div>
+      </div>
+
+      <div class="flex-1 max-w-md relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </div>
+        <input 
+          type="text" 
+          id="globalSearchInput"
+          oninput="filterGlobalContent()"
+          placeholder="Search all 133 slides, formulas, theories, or case studies..." 
+          class="w-full pl-9 pr-8 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+        >
+      </div>
+
+      <div class="flex items-center space-x-2 shrink-0">
+        <button 
+          onclick="toggleDarkMode()" 
+          title="Toggle Dark/Light Mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+        >
+          <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+        </button>
+        <a 
+          href="#calculators" 
+          class="hidden md:inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 transition"
+        >
+          <i class="fa-solid fa-calculator mr-1.5"></i> 7 Practice Solvers
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-8">
+    
+    <!-- STICKY TOC NAVIGATION -->
+    <aside class="w-full lg:w-64 shrink-0">
+      <div class="sticky top-20 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2">
+          Table of Contents
+        </h2>
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="#ch1" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition">
+            <span><i class="fa-solid fa-layer-group text-indigo-500 w-5"></i> Ch 1: Intro & Org</span>
+            <span class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">1.1-1.17</span>
+          </a>
+          <a href="#ch2" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition">
+            <span><i class="fa-solid fa-truck-ramp-box text-indigo-500 w-5"></i> Ch 2: Procurement</span>
+            <span class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">2.1-2.17</span>
+          </a>
+          <a href="#ch3" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition">
+            <span><i class="fa-solid fa-industry text-indigo-500 w-5"></i> Ch 3: Production</span>
+            <span class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">3.1-3.14</span>
+          </a>
+          <a href="#ch4" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition">
+            <span><i class="fa-solid fa-lightbulb text-indigo-500 w-5"></i> Ch 4: Innovation</span>
+            <span class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">4.1-4.14</span>
+          </a>
+          <a href="#ch5" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition">
+            <span><i class="fa-solid fa-chart-line text-indigo-500 w-5"></i> Ch 5: Marketing</span>
+            <span class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">5.1-5.14</span>
+          </a>
+          <a href="#ch6" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition">
+            <span><i class="fa-solid fa-coins text-indigo-500 w-5"></i> Ch 6: Finance</span>
+            <span class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">6.1-6.14</span>
+          </a>
+          <a href="#ch7" class="flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition">
+            <span><i class="fa-solid fa-users text-indigo-500 w-5"></i> Ch 7: Human Res.</span>
+            <span class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">7.1-7.13</span>
+          </a>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+            <a href="#calculators" class="flex items-center justify-between px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">
+              <span><i class="fa-solid fa-calculator w-5"></i> Interactive Tools</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- CONTENT DISPLAY -->
+    <main class="flex-1 min-w-0 space-y-12">
+
+      <section class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+            Bachelor of Business Administration
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-3 mb-2">
+            100% Unabridged BBA Exam Study Hub
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Every single slide (1.1 through 7.13) summarized with thematic combined summaries, academic citations, LaTeX rendered equations, and direct PDF page deep-links.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <section id="ch1" class="slide-section space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Chapter 1</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Introduction to Business Administration (Slides 1.1 - 1.17)
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Economic principles, production factors, constitutive decisions, legal forms, Porter's Value Chain, and corporate governance.
+          </p>
+        </div>
+
+        <!-- Thematic Combined Summaries Ch 1 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block A: Economic Foundations &amp; Gutenberg Factors (Slides 1.1 - 1.4)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Synthesizes the transition from human scarcity and needs to effective market demand governed by the Economic Principle (Maximum vs. Minimum). Erich Gutenberg's factor system combines the active managerial factor with elementary factors (labor, operating resources, materials).
+            </p>
+          </div>
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block B: Constitutive Decisions &amp; Legal Forms (Slides 1.7 - 1.9)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Covers foundational long-term choices including site location, stakeholder management (Freeman), and selecting the optimal legal form balancing liability protection, capital raising, and tax burdens.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="slides-container-ch1"></div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section id="ch2" class="slide-section space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Chapter 2</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Procurement, Sourcing, & Logistics (Slides 2.1 - 2.17)
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Requirement types, ABC/XYZ material portfolio matrix, Harris-Andler Economic Order Quantity, landed cost calculation, and reorder points.
+          </p>
+        </div>
+
+        <!-- Thematic Combined Summaries Ch 2 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block A: Material Planning &amp; ABC/XYZ Portfolios (Slides 2.3 - 2.6)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Groups primary, secondary, and tertiary requirements with ABC value analysis (Pareto) and XYZ consumption predictability to establish differentiated inventory control policies.
+            </p>
+          </div>
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block B: Quotation Pricing &amp; Order Quantities (Slides 2.10 - 2.12)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Combines landed cost calculations (Incoterms, discounts, freight) with the Harris-Andler Economic Order Quantity and Reorder Point formulas.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="slides-container-ch2"></div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section id="ch3" class="slide-section space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Chapter 3</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Production & Operations Management (Slides 3.1 - 3.14)
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Manufacturing types, spatial layouts, PPC concept, bottleneck scheduling, Break-Even Analysis, Lean TPS principles, and OEE maintenance.
+          </p>
+        </div>
+
+        <!-- Thematic Combined Summaries Ch 3 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block A: Manufacturing Structures &amp; PPC (Slides 3.2 - 3.4)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Synthesizes job-shop vs flow-line layouts with Production Planning and Control (PPC) sequence steps bridging aggregate programmes and shop-floor execution.
+            </p>
+          </div>
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block B: Cost Accounting &amp; Lean Operations (Slides 3.7 - 3.9)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Combines Break-Even volume calculations and contribution margins with Toyota Production System (TPS) waste elimination and Deming quality loops.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="slides-container-ch3"></div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section id="ch4" class="slide-section space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Chapter 4</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Development & Innovation (Slides 4.1 - 4.14)
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Stage-Gate process, Product Life Cycle, BCG Matrix, R&D make-or-buy, Intellectual Property (Patents), and Open Innovation.
+          </p>
+        </div>
+
+        <!-- Thematic Combined Summaries Ch 4 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block A: R&amp;D Lifecycles &amp; Stage-Gate (Slides 4.1 - 4.5)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Integrates R&amp;D intensity spectra with Cooper's Stage-Gate governance model, Product Life Cycle curves, and BCG portfolio alignment.
+            </p>
+          </div>
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block B: Intellectual Property &amp; Open Innovation (Slides 4.9 - 4.11)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Explores legal IP instruments (patents, utility models, trademarks) alongside Chesbrough's Open Innovation paradigm (outside-in / inside-out knowledge flows).
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="slides-container-ch4"></div>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section id="ch5" class="slide-section space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Chapter 5</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Sales & Marketing (Slides 5.1 - 5.14)
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            STP Model, Price Elasticity of Demand, 4 Ps Marketing Mix, Key Account Management, and Customer Lifetime Value.
+          </p>
+        </div>
+
+        <!-- Thematic Combined Summaries Ch 5 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block A: Market Research &amp; STP Model (Slides 5.2 - 5.3)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Combines primary/secondary market research methods with Segmentation, Targeting, and Positioning (STP) architecture to define target segments.
+            </p>
+          </div>
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block B: Pricing Economics &amp; The 4 Ps (Slides 5.4 - 5.7)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Integrates Product, Price (Price elasticity of demand $$ \eta_p $$), Place (Distribution), and Promotion (AIDA communication mix).
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="slides-container-ch5"></div>
+      </section>
+
+      <!-- CHAPTER 6 -->
+      <section id="ch6" class="slide-section space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Chapter 6</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Finance & Controlling (Slides 6.1 - 6.14)
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Capital sources, Net Present Value (NPV), Payback Period, financial ratios, cost accounting, and Working Capital.
+          </p>
+        </div>
+
+        <!-- Thematic Combined Summaries Ch 6 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block A: Capital Sourcing &amp; Investment Appraisal (Slides 6.2 - 6.3)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Synthesizes external/internal financing sources with dynamic investment appraisal methods (Net Present Value, Payback Period).
+            </p>
+          </div>
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block B: Financial Ratios &amp; Cost Accounting (Slides 6.5 - 6.6)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Combines financial ratio analysis (ROE, equity ratio) with the 3-step cost accounting architecture (cost types, cost centres / BAB, cost units).
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="slides-container-ch6"></div>
+      </section>
+
+      <!-- CHAPTER 7 -->
+      <section id="ch7" class="slide-section space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Chapter 7</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Human Resources (Slides 7.1 - 7.13)
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Workforce requirements planning, validity of selection tools, motivation theories, compensation models, and labor law.
+          </p>
+        </div>
+
+        <!-- Thematic Combined Summaries Ch 7 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block A: Workforce Planning &amp; Selection Validity (Slides 7.2 - 7.3)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Integrates quantitative net staffing requirement calculations with recruitment channels and predictive validity of selection methods.
+            </p>
+          </div>
+          <div class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> Thematic Block B: Motivation Psychology &amp; Leadership (Slides 7.4 - 7.6)
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Combines Maslow's hierarchy and Herzberg's two-factor motivation theory with situational and transformational leadership styles.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="slides-container-ch7"></div>
+      </section>
+
+      <!-- CALCULATOR SECTION -->
+      <section id="calculators" class="space-y-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Interactive Practice Tools</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-calculator text-indigo-500"></i> All 7 BBA Practice Exam Solvers
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Test your quantitative skills with live interactive solvers covering Finance, Procurement, Production, Marketing, and HR.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Solver 1: ROE -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-percent text-indigo-500"></i> 1. Return on Equity (ROE) [Slide 1.6 & 6.5]
+            </h3>
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">Net Profit (€)</label>
+                <input type="number" id="calcProfit" value="80000" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Total Equity (€)</label>
+                <input type="number" id="calcEquity" value="500000" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            <button onclick="computeROE()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded text-xs transition">
+              Calculate ROE
+            </button>
+            <div id="resROE" class="hidden p-3 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-mono text-slate-800 dark:text-slate-200"></div>
+          </div>
+
+          <!-- Solver 2: Landed Cost -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-receipt text-indigo-500"></i> 2. Landed Cost Calculator [Slide 2.10]
+            </h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">List Price (€)</label>
+                <input type="number" id="calcList" value="10000" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Discount (%)</label>
+                <input type="number" id="calcDisc" value="10" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Skonto (%)</label>
+                <input type="number" id="calcSkonto" value="2" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Freight (€)</label>
+                <input type="number" id="calcFreight" value="420" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            <button onclick="computeLandedCost()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded text-xs transition">
+              Calculate Landed Cost
+            </button>
+            <div id="resLandedCost" class="hidden p-3 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-mono text-slate-800 dark:text-slate-200"></div>
+          </div>
+
+          <!-- Solver 3: EOQ -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-boxes-stacked text-indigo-500"></i> 3. EOQ & Reorder Pt [Slide 2.11 & 2.12]
+            </h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">Demand (/yr)</label>
+                <input type="number" id="calcEOQX" value="10000" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Order Cost (€)</label>
+                <input type="number" id="calcEOQKf" value="200" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Price (€)</label>
+                <input type="number" id="calcEOQe" value="20" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Holding (%)</label>
+                <input type="number" id="calcEOQh" value="20" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            <button onclick="computeEOQ()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded text-xs transition">
+              Calculate EOQ
+            </button>
+            <div id="resEOQ" class="hidden p-3 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-mono text-slate-800 dark:text-slate-200"></div>
+          </div>
+
+          <!-- Solver 4: BEP -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-chart-pie text-indigo-500"></i> 4. Break-Even Volume [Slide 3.7]
+            </h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">Fixed Costs (€)</label>
+                <input type="number" id="calcBEPKf" value="300000" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Price (€)</label>
+                <input type="number" id="calcBEPP" value="100" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Var Cost (€)</label>
+                <input type="number" id="calcBEPv" value="40" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            <button onclick="computeBEP()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded text-xs transition">
+              Calculate Break-Even
+            </button>
+            <div id="resBEP" class="hidden p-3 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-mono text-slate-800 dark:text-slate-200"></div>
+          </div>
+
+          <!-- Solver 5: Elasticity -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-arrows-split-up-and-left text-indigo-500"></i> 5. Price Elasticity [Slide 5.5]
+            </h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">% Vol Change</label>
+                <input type="number" id="calcVolDelta" value="18" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">% Price Change</label>
+                <input type="number" id="calcPriceDelta" value="-10" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            <button onclick="computeElasticity()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded text-xs transition">
+              Calculate Elasticity
+            </button>
+            <div id="resElasticity" class="hidden p-3 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-mono text-slate-800 dark:text-slate-200"></div>
+          </div>
+
+          <!-- Solver 6: NPV -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-coins text-indigo-500"></i> 6. Net Present Value (NPV) [Slide 6.3]
+            </h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">Initial (€)</label>
+                <input type="number" id="calcNPV0" value="120000" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Annual CF (€)</label>
+                <input type="number" id="calcNPVCF" value="35000" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">WACC / r (%)</label>
+                <input type="number" id="calcNPVRate" value="8" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            <div class="text-xs">
+              <label class="block text-slate-500 mb-1">Duration (Years)</label>
+              <input type="number" id="calcNPVYears" value="5" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+            </div>
+            <button onclick="computeNPV()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded text-xs transition">
+              Calculate NPV & Payback
+            </button>
+            <div id="resNPV" class="hidden p-3 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-mono text-slate-800 dark:text-slate-200"></div>
+          </div>
+
+          <!-- Solver 7: Net HR Requirement -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-users-gear text-indigo-500"></i> 7. Net HR Requirement [Slide 7.2]
+            </h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <label class="block text-slate-500 mb-1">Gross Req.</label>
+                <input type="number" id="calcHRGross" value="180" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Current Staff</label>
+                <input type="number" id="calcHRAvail" value="165" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+              <div>
+                <label class="block text-slate-500 mb-1">Leavers</label>
+                <input type="number" id="calcHRLeavers" value="12" class="w-full p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            <button onclick="computeHR()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded text-xs transition">
+              Calculate Net Hires
+            </button>
+            <div id="resHR" class="hidden p-3 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-mono text-slate-800 dark:text-slate-200"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL FOR SLIDE PREVIEW -->
+  <div id="slideModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div>
+          <span id="modalHeaderTag" class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-bold"></span>
+          <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button onclick="closeSlideModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-3"></div>
+      <div class="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-800">
+        <a id="modalPdfLink" href="#" target="_blank" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-semibold flex items-center gap-1">
+          <i class="fa-solid fa-file-pdf"></i> Open PDF Slide Page
+        </a>
+        <button onclick="closeSlideModal()" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold hover:bg-slate-200 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT & SLIDE DATABASE -->
+  <script>
+    const slideDb = {
+      // CHAPTER 1 (Slides 1.1 - 1.17)
+      "1.1": { title: "Subject Matter of Business Administration", page: 4, text: "Business administration (BWL) studies the economic activity of individual firms as a sub-discipline of economic sciences. The object of study is the firm as an organized economic unit combining production factors into goods/services. Delimitation: Economics examines aggregate macroeconomic & microeconomic relationships across markets, while BWL focuses on internal managerial decision-making. Applied empirical science aimed at descriptive, theoretical, and pragmatic decision optimization.", source: "Wöhe/Döring/Brösel (2020), pp. 1-30; Schierenbeck/Wöhle (2016), ch. 1" },
+      "1.2": { title: "Needs, Scarcity and Economic Activity", page: 5, text: "Economic chain: Perceived deficiency (Need) -> Backed by purchasing power (Demand) -> Expressed in the market (Effective demand). Goods classification: Free goods (unlimited, e.g. ambient air) vs. Economic goods (scarce). Economic activity is deliberate decision-making to satisfy scarce needs. Technical & operational unit = Plant (Betrieb); Legal & financial unit = Enterprise (Unternehmung).", source: "Maslow (1943); Wöhe/Döring/Brösel (2020), pp. 1-15" },
+      "1.3": { title: "Rationality Principle (Economic Principle)", page: 6, text: "Maximum Principle: Achieve the greatest output with a fixed given input (e.g., maximize advertising reach from a fixed €100,000 budget). Minimum Principle: Achieve a defined output/target with the smallest possible input (e.g., produce 10,000 units at minimum manufacturing cost). Dual optimization (maximizing output while minimizing input simultaneously) is logically impossible.", source: "Thommen et al. (2020), ch. 1; Schierenbeck/Wöhle (2016), pp. 3-10" },
+      "1.4": { title: "System of Factors (Gutenberg)", page: 7, text: "Erich Gutenberg's factor system: The Managerial Factor (Dispositiver Faktor: top management, planning, organization, control) combines Elementary Factors: (1) Object-related labor (executing human work on products), (2) Operating resources (Potential factors: machinery, tools, IT systems used over time), and (3) Materials (Repetitive factors: raw, auxiliary, operating supplies, purchased parts consumed/transformed).", source: "Gutenberg (1983), Grundlagen der BWL, Vol. 1, pp. 3-12" },
+      "1.5": { title: "System of Objectives", page: 8, text: "Performance goals (Product range, quality standards, market share targets, delivery reliability) vs Financial goals (Liquidity preservation, creditworthiness, capital structure, return on capital). Productivity = Technical ratio of output quantity to input quantity. Economic Efficiency = Value ratio of revenue to expense. Profitability = Profit relative to capital employed.", source: "Wöhe/Döring/Brösel (2020), pp. 31-55; Heinen (1976), ch. 2" },
+      "1.6": { title: "Relationships Between Goals & Ratios", page: 9, text: "Goal relationships: Complementary (achieving goal A helps goal B, e.g. quality up -> market share up), Competing (achieving A hinders B, e.g. cost cuts vs job security), Indifferent. Magic Triangle: Cost, Time, and Quality must be weighted against each other by management. ROE Formula: $$\\text{ROE} = \\frac{\\text{Profit}}{\\text{Equity}} \\times 100\\%$$", source: "Schierenbeck/Wöhle (2016), pp. 50-70" },
+      "1.7": { title: "Legal Forms Overview", page: 10, text: "Sole proprietorship (unlimited liability, no min capital, income tax); General Partnership / OHG (unlimited joint liability for all partners); Limited Partnership / KG (General partner unlimited, Limited partner capped at contribution); GmbH (€25,000 min capital, limited liability, corporate tax); AG (€50,000 min capital, executive board + supervisory board); GmbH & Co. KG (hybrid partnership with GmbH as general partner).", source: "HGB, AktG, GmbHG; Wöhe et al. (2020), pp. 198-280" },
+      "1.8": { title: "Constitutive Decisions & Legal Form Criteria", page: 11, text: "Constitutive decisions are fundamental long-term choices. Criteria for choosing legal form: Liability risk protection, capital raising capabilities, authority to manage, tax burden (transparency principle for partnerships vs separation principle for corporations), disclosure duties, formation costs, and transferability of ownership.", source: "Thommen et al. (2020), ch. 2.3" },
+      "1.9": { title: "Corporate Environment & Stakeholders", page: 12, text: "Freeman's Stakeholder Model: Balancing claims of internal stakeholders (Owners: return & capital growth; Employees: fair pay & job security) and external stakeholders (Customers: price-value & quality; Suppliers: reliable orders & prompt payment; Debt providers: interest payment & solvency; State/Society: tax revenues & legal compliance).", source: "Freeman (1984), Strategic Management: A Stakeholder Approach" },
+      "1.10": { title: "Porter's Value Chain", page: 13, text: "Primary activities (direct physical value addition): Inbound Logistics -> Production/Operations -> Outbound Logistics -> Marketing & Sales -> Service. Support activities (underpinning primary steps): Firm Infrastructure, Human Resource Management, Technology Development, Procurement. Margin = Total Value - Total Activity Costs.", source: "Porter (1985), Competitive Advantage, pp. 33-61" },
+      "1.11": { title: "Functional Areas of the Firm", page: 14, text: "Core functional value-adding modules: (1) Procurement (sourcing material/services), (2) Production (factor transformation), (3) Development (innovation & product design), (4) Sales & Marketing (market-oriented steering), (5) Finance (capital raising & controlling), (6) Human Resources (workforce supply & leadership).", source: "Wöhe/Döring/Brösel (2020), pp. 281-320" },
+      "1.12": { title: "Location Choice as a Constitutive Decision", page: 15, text: "Supply-oriented factors: Proximity to raw materials, qualified labor market, energy prices, transport connections (rail/port/highway), land costs. Market & state factors: Local purchasing power, customer proximity, local trade tax rates (Gewerbesteuer-Hebesatz), public subsidies, environmental permit lead times.", source: "Weber (1909); Schierenbeck/Wöhle (2016), pp. 80-95" },
+      "1.13": { title: "Management Process as a Control Loop", page: 16, text: "Sequential control loop: Planning (set goals & evaluate alternatives) -> Organising (structure tasks & authority) -> Staffing (select & develop personnel) -> Leading (motivate & communicate) -> Controlling (target/actual comparison & variance analysis). Management levels: Top, middle, lower management.", source: "Steinmann/Schreyögg/Koch (2013); Drucker (1954)" },
+      "1.14": { title: "Business Ethics & Corporate Governance", page: 17, text: "Corporate Social Responsibility (CSR) covers economic, ecological, and social responsibilities. Shareholder view (Friedman: maximize profit within legal rules) vs Stakeholder view (Freeman: balance all affected interests). Compliance codes and Supply Chain Due Diligence Act (LkSG).", source: "Friedman (1970); Freeman (1984); Carroll (1991)" },
+      "1.15": { title: "Digitalisation & Transformation", page: 18, text: "Digital transformation alters business model logic: Automation, platform ecosystems, data as a core factor of production, software subscription / As-a-Service models replacing traditional product ownership.", source: "Osterwalder/Pigneur (2010); Wirtz (2021)" },
+      "1.16": { title: "Managing Stakeholder Claims", page: 19, text: "Stakeholder mapping by power and interest to establish strategic communication priorities and manage conflicting claims systematically.", source: "Mitchell et al. (1997); Freeman (1984)" },
+      "1.17": { title: "Governance & Control Structures", page: 20, text: "Principal-Agent Theory: Information asymmetry and goal conflicts between owners (principals) and managers (agents). German AG two-tier board system: Management Board (Vorstand) leads, Supervisory Board (Aufsichtsrat) monitors, with employee co-determination.", source: "Jensen/Meckling (1976); DCGK (2022)" },
+
+      // CHAPTER 2 (Slides 2.1 - 2.17)
+      "2.1": { title: "Fundamentals of Procurement", page: 26, text: "Procurement supplies the firm with materials, equipment, services, rights, and personnel. Objectives: Security of supply, cost minimization, high quality standards, and delivery flexibility. Trade-off: High security requires stockholding, which ties up working capital.", source: "Arnolds et al. (2016); Large (2013)" },
+      "2.2": { title: "Objects of Procurement", page: 27, text: "Raw materials (main direct component, e.g. sheet steel), Auxiliary materials (minor parts entering product, e.g. glue/screws), Operating supplies (consumed during production without entering product, e.g. lubricants/electricity), Purchased parts (pre-assembled components), Merchandise, Services.", source: "Arnolds et al. (2016), ch. 2" },
+      "2.3": { title: "Types of Requirement", page: 28, text: "By origin: Primary requirement (end product market demand), Secondary requirement (assemblies/raw material needed), Tertiary requirement (supplies & tools). By inventory: Net requirement = Gross requirement - Stock on hand - Open orders + Safety stock.", source: "Günther/Tempelmeier (2020), ch. 5" },
+      "2.4": { title: "Requirements Planning Methods", page: 29, text: "Deterministic (programme-based BOM explosion for A-items), Stochastic (consumption-based forecasting via moving averages/exponential smoothing for B/C-items), Heuristic (expert estimation for new items). Low-level coding.", source: "Günther/Tempelmeier (2020), ch. 5" },
+      "2.5": { title: "ABC Analysis", page: 30, text: "Classifies materials by value concentration: A-items (~70-80% value, 5-15% volume -> precise deterministic planning, JIT), B-items (~15-20% value, 20-30% volume), C-items (~5-10% value, 60-75% volume -> simplified stochastic/kanban stockholding). Derived from Pareto principle.", source: "Arnolds et al. (2016); Pareto (1896)" },
+      "2.6": { title: "XYZ Analysis & Combination", page: 31, text: "Consumption predictability: X (constant demand, low variation), Y (trend/seasonal fluctuations), Z (irregular/stochastic demand). AX items -> Ideal for JIT/JIS delivery. CZ items -> Keep safety stock as shortage costs outweigh holding costs.", source: "Günther/Tempelmeier (2020), ch. 5" },
+      "2.7": { title: "Make or Buy Decisions", page: 32, text: "Make: Core competencies, know-how protection, capacity utilization, direct quality control. Buy: Supplier economies of scale, lower capital commitment, flexibility. Cost threshold: Make pays off when variable unit costs are below the external purchase price.", source: "Williamson (1985); Large (2013)" },
+      "2.8": { title: "Procurement Strategies", page: 33, text: "Stock purchasing (volume discounts vs high capital tie-up), Purchase on demand, Just-in-Time (JIT), Just-in-Sequence (JIS), Single vs. Multiple sourcing, Global vs. Local sourcing.", source: "Large (2013); Ohno (1988)" },
+      "2.9": { title: "Supplier Management Process", page: 34, text: "Identification -> Pre-selection -> Analysis -> Evaluation (Scoring models based on price, quality PPM, delivery, service) -> Supplier development. Compliance with Supply Chain Due Diligence Act (LkSG).", source: "Large (2013), ch. 6; LkSG (2021)" },
+      "2.10": { title: "Quotation Comparison & Landed Cost", page: 35, text: "Calculation: List Price - Discount = Net Price - Skonto (Cash Discount) = Cash Purchase Price + Incidental Costs (Freight, Duty, Insurance) = Landed Cost (Decision-relevant price).", source: "Wöhe et al. (2020); Incoterms 2020" },
+      "2.11": { title: "Economic Order Quantity (Harris/Andler)", page: 36, text: "Optimal order lot size minimizes sum of order setup costs and inventory holding costs. Formula: $$x_{\\text{opt}} = \\sqrt{\\frac{200 \\times \\text{Annual Demand} \\times \\text{Order Cost}}{\\text{Price} \\times \\text{Holding Rate (\\%)}}}$$", source: "Harris (1913); Andler (1929)" },
+      "2.12": { title: "Inventory Ratios & Reorder Point", page: 37, text: "Inventory Turnover = Annual Consumption / Average Stock. Reorder Point (Meldebestand) = (Daily Consumption * Lead Time) + Safety Stock. Safety stock buffers demand/lead-time fluctuations.", source: "Tempelmeier (2018); Arnolds et al. (2016)" },
+      "2.13": { title: "Procurement Logistics & Digitalisation", page: 38, text: "E-procurement catalogues prevent maverick buying. Kanban pull systems, Consignment stock (vendor holds stock at customer site; payment upon withdrawal), SCM integration.", source: "Chopra/Meindl (2016); Incoterms 2020" },
+      "2.14": { title: "Global Sourcing", page: 39, text: "Buying on international markets for lower factor costs or rare resources. Total Cost of Ownership (TCO) considerations, currency exchange risk, longer lead times.", source: "Arnold (1997); Large (2013)" },
+      "2.15": { title: "Supplier Evaluation Criteria", page: 40, text: "Scoring models evaluate quality (defect rates, ISO certification), cost level, delivery reliability, and innovation capability. Portfolio classification.", source: "Kraljic (1983); Large (2013)" },
+      "2.16": { title: "E-Procurement Systems", page: 41, text: "Digital requisitions, catalogue integration, reverse auctions, EDI data exchange without media breaks, spend analytics.", source: "Wannenwetsch (2014); Large (2013)" },
+      "2.17": { title: "Sustainable Procurement", page: 42, text: "Scope 3 carbon footprint tracking, circular economy take-back schemes, social audit standards across sub-suppliers.", source: "Seuring/Mueller (2008); LkSG (2023)" },
+
+      // CHAPTER 3 (Slides 3.1 - 3.14)
+      "3.1": { title: "Fundamentals of Production", page: 48, text: "Production transforms inputs into outputs. Central objectives: High productivity, cost efficiency, quality conformance, short lead times, flexibility. Scheduling dilemma: High capacity utilization vs short lead times.", source: "Corsten/Gössinger (2016), ch. 1" },
+      "3.2": { title: "Production Types by Batch Size", page: 49, text: "Job production (1 unit, customer-specific, high unit cost), Small batch, Batch production (lot setup changes), Variant production, Mass production (continuous, max fixed cost degression).", source: "Wöhe et al. (2020); Corsten/Gössinger (2016)" },
+      "3.3": { title: "Layout Types", page: 50, text: "Job-shop layout (Werkstattfertigung: group similar machines, high flexibility, long lead times), Flow-line layout (Fließfertigung: arrange by process sequence, low WIP stock, rigid), Cellular manufacturing, Fixed-position.", source: "Günther/Tempelmeier (2020), ch. 2" },
+      "3.4": { title: "Production Planning and Control (PPC)", page: 51, text: "Successive PPC steps: Programme planning -> Materials planning -> Scheduling & Capacity levelling -> Order release -> Execution & control. Push (MRP II) vs Pull (Kanban) principles.", source: "Günther/Tempelmeier (2020); Hopp/Spearman (2011)" },
+      "3.5": { title: "Programme and Capacity Planning", page: 52, text: "Programme width (lines) & depth (variants). Under bottleneck constraints, product mix is prioritized by relative contribution margin per bottleneck unit. Capacity adjustments.", source: "Corsten/Gössinger (2016), ch. 4" },
+      "3.6": { title: "Scheduling & Sequencing", page: 53, text: "Forward scheduling (from start) vs Backward scheduling (from due date). Priority rules (FIFO, Shortest Processing Time - SPT, Earliest Due Date - EDD). Gantt charts. Funnel model queueing trade-off.", source: "Hopp/Spearman (2011); Günther/Tempelmeier (2020)" },
+      "3.7": { title: "Break-Even Analysis", page: 54, text: "Fixed costs (depreciation, salaries) vs Variable costs (materials, direct labor). Unit Contribution Margin: $$\\text{cm} = P - \\text{Variable Cost}$$. Break-even volume: $$x_{\\text{BEP}} = \\frac{\\text{Fixed Costs}}{\\text{cm}}.$$. Margin of safety.", source: "Coenenberg/Fischer/Günther (2016), ch. 4" },
+      "3.8": { title: "Quality Management & TQM", page: 55, text: "Quality = Conformance to requirements from customer view. Deming PDCA loop (Plan-Do-Check-Act). Statistical Process Control (SPC). Rule of Ten: Defect costs multiply 10x at each subsequent process stage. ISO 9001 certification.", source: "Deming (1986); ISO 9001:2015" },
+      "3.9": { title: "Lean Production & Waste", page: 56, text: "Elimination of 7 wastes (Muda): Overproduction, inventory, transport, waiting, motion, over-processing, defects. Kaizen (continuous improvement), 5S, Jidoka (autonomation), Value Stream Mapping.", source: "Womack/Jones (2003); Ohno (1988)" },
+      "3.10": { title: "Industry 4.0 & Digitalisation", page: 57, text: "Cyber-Physical Systems (CPS), IoT sensors, Digital Twin simulation, Predictive Maintenance, Lot size of 1 mass customisation.", source: "Kagermann/Wahlster/Helbig (2013); Bauernhansl (2014)" },
+      "3.11": { title: "Operative Programme Planning", page: 58, text: "Linear programming computes optimal production schedules under multiple machine capacity and market demand restrictions.", source: "Günther/Tempelmeier (2020); Wöhe/Döring (2020)" },
+      "3.12": { title: "TPS Principles Deep Dive", page: 59, text: "5 Lean Principles: Define Value, Map Value Stream, Create Flow, Establish Pull (Kanban), Pursue Perfection.", source: "Womack/Jones (2003); Ohno (1988)" },
+      "3.13": { title: "Maintenance Strategies & OEE", page: 60, text: "Reactive (repair after failure), Preventive (fixed intervals), Predictive (condition monitoring). Overall Equipment Effectiveness: $$\\text{OEE} = \\text{Availability} \\times \\text{Performance} \\times \\text{Quality}$$.", source: "Nakajima (1988); Kiesel/Schmidt (2019)" },
+      "3.14": { title: "Green Production", page: 61, text: "Resource efficiency, ISO 50001 energy management, Life Cycle Assessment (LCA per ISO 14040), remanufacturing, carbon emissions trading.", source: "Dyckhoff/Spengler (2010); ISO 14040" },
+
+      // CHAPTER 4 (Slides 4.1 - 4.14)
+      "4.1": { title: "Fundamentals of R&D", page: 64, text: "R&D spectrum: Basic research (knowledge gain) -> Applied research (problem solution) -> Development (producible output). R&D Intensity = R&D Expenditure / Total Revenue.", source: "Vahs/Brem (2015); Wöhe/Döring/Brösel (2020)" },
+      "4.2": { title: "Types & Degrees of Innovation", page: 65, text: "Objects: Product, Process, Business Model, Social. Degrees: Incremental (small step improvement) vs Radical innovation (discontinuous market leap).", source: "Schumpeter (1934); Vahs/Brem (2015)" },
+      "4.3": { title: "Stage-Gate Innovation Process", page: 66, text: "Cooper's Stage-Gate model: Idea Generation -> Gate 1 -> Scoping -> Gate 2 -> Business Case -> Gate 3 -> Development -> Gate 4 -> Testing -> Gate 5 -> Launch. Go/Kill decisions at gates.", source: "Cooper (2011), Winning at New Products" },
+      "4.4": { title: "Sources of Ideas", page: 67, text: "Internal (suggestion schemes, R&D) & External (Customers/lead users, competitors reverse engineering, university research, suppliers, crowdsourcing).", source: "Chesbrough (2003); von Hippel (1986)" },
+      "4.5": { title: "Product Life Cycle & BCG Matrix", page: 68, text: "PLC stages: Introduction -> Growth -> Maturity -> Decline. BCG Matrix: Question Marks (select/invest), Stars (maintain), Cash Cows (harvest), Dogs (divest).", source: "Levitt (1965); Henderson (1970)" },
+      "4.6": { title: "R&D Strategic Positioning", page: 69, text: "Pioneer / First Mover (sets standards, high risk) vs Early Follower (learns from pioneer errors) vs Late Follower (cost focus).", source: "Porter (1985); Vahs/Brem (2015)" },
+      "4.7": { title: "R&D Make or Buy", page: 70, text: "Own R&D (full control/know-how protection) vs Licensing (fast access) vs R&D Cooperations / Joint Ventures vs Strategic Start-up Acquisitions.", source: "Williamson (1985); Vahs/Brem (2015)" },
+      "4.8": { title: "Idea Generation & Evaluation Techniques", page: 71, text: "Creativity tools: Brainstorming, Morphological box, TRIZ contradiction analysis. Evaluation: Scoring models, Net Present Value, Target Costing.", source: "Zwicky (1966); Altschuller (1984)" },
+      "4.9": { title: "Intellectual Property (IP) Protection", page: 72, text: "Patent (technical invention, max 20 yrs, full disclosure), Utility Model (Gebrauchsmuster: 10 yrs, no substantive exam), Design right (aesthetics), Trademark (indefinite 10-yr renewals), Secrecy.", source: "German Patent Act (PatG); EPO Guidelines" },
+      "4.10": { title: "Innovation Controlling", page: 73, text: "Input metrics (R&D intensity), Process metrics (time-to-market, gate adherence), Output metrics (patent count, revenue share of new products <3 yrs old).", source: "Cooper (2011); Horváth/Gleich/Seiter (2020)" },
+      "4.11": { title: "Open Innovation", page: 74, text: "Outside-In (inbound customer/start-up ideas), Inside-Out (outbound licensing/spin-offs), Lead users, Crowdsourcing challenges.", source: "Chesbrough (2003); von Hippel (2005)" },
+      "4.12": { title: "R&D Organisation Structures", page: 75, text: "Central R&D (long-term platform research) vs Decentral R&D (divisional market proximity). Cross-functional project teams, Simultaneous Engineering, Agile Sprints.", source: "Vahs/Brem (2015); Cooper (2017)" },
+      "4.13": { title: "Roadmapping & Technology S-Curves", page: 76, text: "Technology Roadmaps link market needs, product generations, and underlying technologies over time. S-curves depict technological performance limits.", source: "Phaal et al. (2004); Pfeiffer et al. (1991)" },
+      "4.14": { title: "Innovation Culture & Ambidexterity", page: 77, text: "Organizational ambidexterity: Exploiting today's mature core business while exploring tomorrow's breakthrough business in parallel. Error tolerance.", source: "Amabile (1996); O'Reilly/Tushman (2004)" },
+
+      // CHAPTER 5 (Slides 5.1 - 5.14)
+      "5.1": { title: "Fundamentals of Marketing", page: 86, text: "Market-oriented management aligning all operations with customer needs. Evolution: Production -> Sales -> Market/Relationship orientation. 4 Ps vs Service 7 Ps (People, Process, Physical evidence).", source: "Kotler/Keller/Opresnik (2017); Meffert et al. (2019)" },
+      "5.2": { title: "Market Research Methods", page: 87, text: "Primary research (surveys, observations, field experiments, consumer panels) vs Secondary research (evaluating existing internal/external databases).", source: "Berekoven et al. (2009); Kotler et al. (2017)" },
+      "5.3": { title: "STP Architecture", page: 88, text: "Segmentation (dividing market by geographic, demographic, psychographic, behavioral criteria) -> Targeting (undifferentiated, differentiated, concentrated/niche) -> Positioning (establishing USP).", source: "Kotler/Keller/Opresnik (2017), ch. 9" },
+      "5.4": { title: "Product Policy", page: 89, text: "Product innovation, Product variation (altering existing item), Product differentiation (adding parallel variants), Product elimination, Branding, After-sales service.", source: "Meffert et al. (2019); Kotler et al. (2017)" },
+      "5.5": { title: "Pricing & Price Elasticity", page: 90, text: "Cost-plus, Value-based, Competition-based pricing. Price Elasticity of Demand: $$\\eta_p = \\frac{\\% \\Delta Q}{\\% \\Delta P}$$. Elastic if $|\\eta_p| > 1$. Skimming (high entry price) vs Penetration strategy.", source: "Simon/Fassnacht (2019), Preismanagement" },
+      "5.6": { title: "Distribution Policy", page: 91, text: "Direct sales (no intermediaries, high control & fixed cost) vs Indirect sales (retailers/wholesalers, reach). Multi-channel, E-commerce, Franchising.", source: "Meffert et al. (2019); Chopra/Meindl (2016)" },
+      "5.7": { title: "Communication Policy & Mix", page: 92, text: "Promotion mix: Advertising, Sales promotion, Public Relations (PR), Personal selling, Online/Social media marketing. AIDA impact model: Attention -> Interest -> Desire -> Action.", source: "Bruhn (2019), Kommunikationspolitik" },
+      "5.8": { title: "Sales Force Organisation", page: 93, text: "Structure by Region (low travel cost), Product line, or Customer segment. Key Account Management (KAM) for top clients. Commission incentives.", source: "Homburg/Schäfer/Schneider (2020), Sales Excellence" },
+      "5.9": { title: "CRM & Customer Value", page: 94, text: "Retaining existing customers costs less than acquiring new ones. Customer Lifetime Value (CLV) = Present value of future net contribution margins. Net Promoter Score (NPS) = % Promoters - % Detractors.", source: "Homburg (2020); Reichheld (2003)" },
+      "5.10": { title: "Marketing Controlling", page: 95, text: "Metrics: Absolute/relative market share, contribution margins, distribution coverage, conversion rate, Cost Per Order (CPO), Return on Marketing.", source: "Reinecke/Janz (2007); Horváth et al. (2020)" },
+      "5.11": { title: "Digital Marketing Channels", page: 96, text: "SEO (organic search), SEA (paid ads), Content marketing, Social media branding, Customer Journey touchpoints.", source: "Kotler/Keller (2016); Kreutzer (2021)" },
+      "5.12": { title: "Pricing Strategies Matrix", page: 97, text: "Cost-plus, Value-based, Competition-based, Skimming, Penetration, Price differentiation (spatial, temporal, personal, quantitative).", source: "Simon/Fassnacht (2019)" },
+      "5.13": { title: "Key Account Management", page: 98, text: "Cross-functional teams serve strategically critical accounts. Joint account planning and Value Selling.", source: "Homburg et al. (2020); Diller (2008)" },
+      "5.14": { title: "Brand Management", page: 99, text: "Brand Identity (internal intent) vs Brand Image (external customer perception). Brand architecture (House of Brands vs Branded House) & Equity.", source: "Aaker (1996); Keller (1993); Esch (2018)" },
+
+      // CHAPTER 6 (Slides 6.1 - 6.14)
+      "6.1": { title: "Fundamentals of Corporate Finance", page: 105, text: "Finance covers capital raising and cash flow management over time. Financial goals: Profitability, Liquidity, Security, Independence. Golden Rule of Finance: Matching principle (long-term assets financed by long-term capital).", source: "Perridon/Steiner/Rathgeber (2017); Wöhe et al. (2020)" },
+      "6.2": { title: "Sources of Corporate Finance", page: 106, text: "External Equity (owners/shareholders), Self-financing (retained earnings), Bank Loans (fixed interest debt), Bonds, Leasing (use without buying), Factoring (sale of accounts receivable).", source: "Perridon et al. (2017); Thommen et al. (2020)" },
+      "6.3": { title: "Investment Appraisal Methods", page: 107, text: "Static methods (Cost/Profit comparison, Payback period). Dynamic methods: Net Present Value $$\\text{NPV} = -I_0 + \\sum_{t=1}^n \\frac{C_t}{(1+r)^t}$$, Internal Rate of Return (IRR), Annuity method.", source: "Götze (2014), Investitionsrechnung" },
+      "6.4": { title: "Annual Financial Statements", page: 108, text: "Components: Balance Sheet (snapshot of assets vs capital/liabilities), Income Statement (profit/loss over period), Cash Flow Statement, Notes, Management Report. HGB prudence principle vs IFRS fair value.", source: "Coenenberg/Haller/Schultze (2018); HGB §§242 ff." },
+      "6.5": { title: "Financial Ratio Analysis", page: 109, text: "Equity Ratio = Equity / Total Capital. Return on Equity (ROE) = Profit / Equity. ROI = Operating Profit / Total Capital. Current Ratio = Current Assets / Current Liabilities. Working Capital.", source: "Coenenberg et al. (2018), ch. 11" },
+      "6.6": { title: "Cost Accounting Architecture", page: 110, text: "1. Cost Type Accounting (which costs arise?) -> 2. Cost Centre Accounting (BAB: where do overheads arise?) -> 3. Cost Unit Accounting (what does product cost?). Full costing vs Direct costing.", source: "Coenenberg/Fischer/Günther (2016), ch. 1-5" },
+      "6.7": { title: "Liquidity & Working Capital", page: 111, text: "Cash budget for inflows/outflows. Cash Conversion Cycle (CCC) = Days Inventory Outstanding + Days Sales Outstanding - Days Payables Outstanding. Insolvency filing duties.", source: "Perridon et al. (2017); InsO §§17-19" },
+      "6.8": { title: "Controlling & Steering Instruments", page: 112, text: "Operational/strategic planning, reporting, budgeting, variance analysis, Balanced Scorecard (Finance, Customer, Internal Process, Learning & Growth perspectives).", source: "Horváth/Gleich/Seiter (2020); Kaplan/Norton (1996)" },
+      "6.9": { title: "Budgeting & Variance Analysis", page: 113, text: "Top-down vs Bottom-up vs Counterflow method. Flexible budgeting adjusts target costs to actual activity level. Decomposing variance into price, quantity, efficiency effects.", source: "Horváth et al. (2020); Coenenberg et al. (2016)" },
+      "6.10": { title: "Risk Management & Rating", page: 114, text: "Risk identification, assessment (probability * impact), hedging (forwards/options). Bank rating drives capital requirements and interest margins under Basel III.", source: "Perridon et al. (2017); Basel Committee (2017)" },
+      "6.11": { title: "Working Capital Optimization", page: 115, text: "Releasing cash tied up in inventory and receivables directly improves return on capital employed and lowers working capital financing costs.", source: "Perridon et al. (2017); Meyer (2007)" },
+      "6.12": { title: "Cost Accounting Mechanics Deep Dive", page: 116, text: "Cost types, cost centres, cost objects. Direct costing isolate variable costs to compute contribution margins for short-term operational decisions.", source: "Coenenberg et al. (2016); Horváth et al. (2020)" },
+      "6.13": { title: "Risk Management & KonTraG Legal Framework", page: 117, text: "German KonTraG mandates early risk detection systems for corporate management. Risk strategies: Avoid, reduce, transfer (insurance), bear.", source: "Gleissner (2017); Perridon et al. (2017)" },
+      "6.14": { title: "Sustainability & CSRD Reporting", page: 118, text: "EU Corporate Sustainability Reporting Directive (CSRD) & ESRS standards. Double Materiality principle: reporting environmental impact and financial risk.", source: "CSRD Directive (2022); Coenenberg et al. (2016)" },
+
+      // CHAPTER 7 (Slides 7.1 - 7.13)
+      "7.1": { title: "Fundamentals of HR Management", page: 124, text: "HR management provides, deploys, develops, and retains employees. Balancing Economic objectives (cost control, efficiency) vs Social objectives (fair pay, safe conditions, participation). Human capital.", source: "Scholz/Scholz (2019); Thommen et al. (2020)" },
+      "7.2": { title: "Staffing Requirements Planning", page: 125, text: "Quantitative planning: Net HR Requirement = Gross Requirement - (Available Workforce - Expected Leavers + Expected Joiners). Qualitative planning: competence & job profiles.", source: "Scholz/Scholz (2019); Jung (2017)" },
+      "7.3": { title: "Recruitment & Personnel Selection", page: 126, text: "Internal recruiting (promotions, transfers) vs External recruiting (job portals, agencies). Selection validity: Work samples and structured interviews have highest predictive validity. AGG anti-discrimination law.", source: "Schuler/Höft (2007); AGG (2006)" },
+      "7.4": { title: "Work Motivation Theories", page: 127, text: "Maslow's Hierarchy -> Herzberg's Two-Factor (Hygiene factors prevent dissatisfaction; Motivators create true satisfaction) -> Vroom Expectancy -> Adams Equity Theory -> Locke Goal Setting.", source: "Maslow (1943); Herzberg (1968); Vroom (1964)" },
+      "7.5": { title: "Compensation Systems & Pay Design", page: 128, text: "Job evaluation determines base pay. Performance pay (piece rate, bonuses). Collective bargaining tariff contracts. Pay equity (internal, external, individual).", source: "Scholz/Scholz (2019); Jung (2017)" },
+      "7.6": { title: "Leadership Styles & Concepts", page: 129, text: "Lewin styles: Authoritarian, Cooperative, Laissez-faire. Situational leadership (Hersey/Blanchard). Transactional (contingent reward) vs Transformational leadership (visionary).", source: "Lewin et al. (1939); Bass (1985)" },
+      "7.7": { title: "Personnel Development", page: 130, text: "Qualification approaches: Into the job (trainee/onboarding), On the job (rotation, enrichment), Off the job (external seminars), Near the job (coaching/mentoring). Kirkpatrick evaluation model.", source: "Becker (2013); Kirkpatrick (1998)" },
+      "7.8": { title: "Labour Law & Co-Determination", page: 131, text: "Employment contracts, Works Council (Betriebsrat) co-determination rights in social/operational matters (BetrVG), Protection against dismissal (KSchG), Working Time Act (ArbZG), AGG.", source: "BetrVG; KSchG; ArbZG; AGG (2006)" },
+      "7.9": { title: "HR Key Performance Indicators", page: 132, text: "Personnel cost ratio = Personnel cost / Revenue. Fluctuation rate = Leavers / Average headcount. Absence rate. Time to hire. Cost per hire.", source: "Scholz/Scholz (2019), ch. 9" },
+      "7.10": { title: "Future of Work & Digital HR", page: 133, text: "Hybrid work, People Analytics, algorithmic screening, lifelong reskilling, agile self-organizing teams.", source: "Scholz/Scholz (2019); Bitkom (2023)" },
+      "7.11": { title: "Employer Branding", page: 134, text: "Employee Value Proposition (EVP) positioning the firm as an employer of choice to lower recruitment costs and boost application quality.", source: "Backhaus/Tikoo (2004); Scholz/Scholz (2019)" },
+      "7.12": { title: "Diversity, Equity & Inclusion (DEI)", page: 135, text: "Diversity dimensions (age, gender, origin, skills). Business case: diverse teams resolve complex problems better. AGG legal framework.", source: "Page (2007); AGG (2006)" },
+      "7.13": { title: "Digital HR & People Analytics", page: 136, text: "HR software suites, applicant tracking systems, predictive turnover modeling, GDPR employee data protection constraints.", source: "Scholz/Scholz (2019); Strohmeier (2020)" }
+    };
+
+    // Global search: filters generated slide cards by slide number, title,
+    // summary text, and source. Also hides empty chapter sections and reports hits.
+    function filterGlobalContent() {
+      const input = document.getElementById('globalSearchInput');
+      const query = (input?.value || '').trim().toLocaleLowerCase();
+      const cards = Array.from(document.querySelectorAll('[id^="slide-card-"]'));
+      let visible = 0;
+
+      cards.forEach(card => {
+        const match = !query || card.textContent.toLocaleLowerCase().includes(query);
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+
+      document.querySelectorAll('.slide-section').forEach(section => {
+        const sectionCards = section.querySelectorAll('[id^="slide-card-"]');
+        const hasVisible = Array.from(sectionCards).some(card => !card.classList.contains('hidden'));
+        section.classList.toggle('hidden', !!query && sectionCards.length > 0 && !hasVisible);
+      });
+
+      let status = document.getElementById('globalSearchStatus');
+      if (!status) {
+        status = document.createElement('p');
+        status.id = 'globalSearchStatus';
+        status.setAttribute('role', 'status');
+        status.className = 'text-xs text-slate-500 dark:text-slate-400 mt-1';
+        input?.parentElement?.appendChild(status);
+      }
+      status.textContent = query ? `${visible} slide${visible === 1 ? '' : 's'} found` : '';
+    }
+
+    function buildExhaustiveSlideCards() {
+      const chRanges = {
+        "ch1": [1, 17],
+        "ch2": [1, 17],
+        "ch3": [1, 14],
+        "ch4": [1, 14],
+        "ch5": [1, 14],
+        "ch6": [1, 14],
+        "ch7": [1, 13]
+      };
+
+      for (const [ch, [start, end]] of Object.entries(chRanges)) {
+        const container = document.getElementById(`slides-container-${ch}`);
+        if (!container) continue;
+
+        const chNum = parseInt(ch.replace("ch", ""));
+        let html = "";
+
+        for (let i = start; i <= end; i++) {
+          const key = `${chNum}.${i}`;
+          const slide = slideDb[key];
+          if (!slide) continue;
+
+          html += `
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 hover:border-indigo-400 dark:hover:border-indigo-600 transition" id="slide-card-${key}">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+                <div class="flex items-center space-x-2">
+                  <span class="px-2.5 py-1 rounded bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 font-mono font-extrabold text-xs">
+                    Slide ${key}
+                  </span>
+                  <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                    ${slide.title}
+                  </h4>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button onclick="openSlideModalByKey('${key}')" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition flex items-center gap-1">
+                    <i class="fa-solid fa-expand"></i> Summary Modal
+                  </button>
+                  <a href="Presentation_BA_STUD.pdf#page=${slide.page}" target="_blank" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-200 dark:border-slate-700 transition flex items-center gap-1">
+                    <i class="fa-solid fa-file-pdf text-rose-500"></i> PDF Page ${slide.page}
+                  </a>
+                </div>
+              </div>
+
+              <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-2">
+                <p><strong>Slide-by-Slide Summary:</strong> ${slide.text}</p>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800/60">
+                <span><i class="fa-solid fa-book-open mr-1"></i> Literature Source: ${slide.source}</span>
+                <span class="font-mono">Course Slide ${key} (Page ${slide.page})</span>
+              </div>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+        renderMathInElement(container, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    }
+
+    function openSlideModalByKey(key) {
+      const slide = slideDb[key];
+      if (!slide) return;
+      
+      document.getElementById('modalHeaderTag').innerText = `CHAPTER ${key.split('.')[0]} • SLIDE ${key} (PDF Page ${slide.page})`;
+      document.getElementById('modalTitle').innerText = slide.title;
+      document.getElementById('modalBody').innerHTML = `
+        <p class="text-sm leading-relaxed mb-3">${slide.text}</p>
+        <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-lg text-xs border border-slate-200 dark:border-slate-700">
+          <strong>Academic Source / Literature:</strong> ${slide.source}
+        </div>
+      `;
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.getElementById('modalBody'), {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+      document.getElementById('modalPdfLink').href = `Presentation_BA_STUD.pdf#page=${slide.page}`;
+      document.getElementById('slideModal').classList.remove('hidden');
+    }
+
+    function closeSlideModal() {
+      document.getElementById('slideModal').classList.add('hidden');
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      const themeIcon = document.getElementById('themeIcon');
+      if (themeIcon) {
+        themeIcon.className = isDark ? 'fa-solid fa-sun text-base' : 'fa-solid fa-moon text-base';
+      }
+    }
+
+    // SOLVERS
+    function computeROE() {
+      const profit = parseFloat(document.getElementById('calcProfit').value) || 0;
+      const equity = parseFloat(document.getElementById('calcEquity').value) || 0;
+      if (equity <= 0) return;
+      const roe = (profit / equity) * 100;
+      const resBox = document.getElementById('resROE');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `<strong>Return on Equity (ROE) = ${roe.toFixed(2)}%</strong>`;
+    }
+
+    function computeLandedCost() {
+      const list = parseFloat(document.getElementById('calcList').value) || 0;
+      const disc = parseFloat(document.getElementById('calcDisc').value) || 0;
+      const skonto = parseFloat(document.getElementById('calcSkonto').value) || 0;
+      const freight = parseFloat(document.getElementById('calcFreight').value) || 0;
+
+      const net = list * (1 - disc / 100);
+      const cash = net * (1 - skonto / 100);
+      const landed = cash + freight;
+
+      const resBox = document.getElementById('resLandedCost');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        Net Price: €${net.toFixed(2)} | Cash: €${cash.toFixed(2)}<br>
+        <strong>Landed Cost = €${landed.toFixed(2)}</strong>
+      `;
+    }
+
+    function computeEOQ() {
+      const X = parseFloat(document.getElementById('calcEOQX').value) || 0;
+      const Kf = parseFloat(document.getElementById('calcEOQKf').value) || 0;
+      const e = parseFloat(document.getElementById('calcEOQe').value) || 0;
+      const hPct = parseFloat(document.getElementById('calcEOQh').value) || 0;
+
+      if (e * hPct <= 0) return;
+      const eoq = Math.sqrt((200 * X * Kf) / (e * hPct));
+
+      const resBox = document.getElementById('resEOQ');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <strong>Optimal Lot Size (x_opt) = ${Math.round(eoq)} units</strong><br>
+        Orders per year = ${(X / eoq).toFixed(2)}
+      `;
+    }
+
+    function computeBEP() {
+      const Kf = parseFloat(document.getElementById('calcBEPKf').value) || 0;
+      const P = parseFloat(document.getElementById('calcBEPP').value) || 0;
+      const v = parseFloat(document.getElementById('calcBEPv').value) || 0;
+      const cm = P - v;
+      if (cm <= 0) return;
+      const bep = Kf / cm;
+      const resBox = document.getElementById('resBEP');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        Unit Contribution Margin: €${cm.toFixed(2)}<br>
+        <strong>Break-Even Volume = ${Math.round(bep)} units</strong>
+      `;
+    }
+
+    function computeElasticity() {
+      const qDelta = parseFloat(document.getElementById('calcVolDelta').value) || 0;
+      const pDelta = parseFloat(document.getElementById('calcPriceDelta').value) || 0;
+      if (pDelta === 0) return;
+      const eta = qDelta / pDelta;
+      const elastic = Math.abs(eta) > 1;
+      const resBox = document.getElementById('resElasticity');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <strong>Elasticity (&eta;) = ${eta.toFixed(2)}</strong><br>
+        Demand is <strong>${elastic ? 'Elastic (|&eta;| > 1)' : 'Inelastic'}</strong>
+      `;
+    }
+
+    function computeNPV() {
+      const I0 = parseFloat(document.getElementById('calcNPV0').value) || 0;
+      const cf = parseFloat(document.getElementById('calcNPVCF').value) || 0;
+      const r = (parseFloat(document.getElementById('calcNPVRate').value) || 0) / 100;
+      const years = parseInt(document.getElementById('calcNPVYears').value) || 5;
+
+      let pvSum = 0;
+      for (let t = 1; t <= years; t++) {
+        pvSum += cf / Math.pow(1 + r, t);
+      }
+      const npv = pvSum - I0;
+      const payback = I0 / cf;
+
+      const resBox = document.getElementById('resNPV');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        Payback Period: ${payback.toFixed(2)} years<br>
+        <strong>Net Present Value (NPV) = €${npv.toFixed(2)}</strong> (${npv > 0 ? 'Profitable' : 'Unprofitable'})
+      `;
+    }
+
+    function computeHR() {
+      const gross = parseFloat(document.getElementById('calcHRGross').value) || 0;
+      const avail = parseFloat(document.getElementById('calcHRAvail').value) || 0;
+      const leavers = parseFloat(document.getElementById('calcHRLeavers').value) || 0;
+      const net = gross - (avail - leavers);
+      const resBox = document.getElementById('resHR');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <strong>Net HR Requirement = ${net} new hires</strong>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildExhaustiveSlideCards();
+      filterGlobalContent();
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        const themeIcon = document.getElementById('themeIcon');
+        if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-base';
+      }
+    });
+  </script>
+</body>
+</html>
